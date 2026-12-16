@@ -306,6 +306,11 @@ a.kf:hover{background:var(--panel-hi);border-color:var(--line-2);transform:trans
           <h3>Grafika</h3>
           <div id="vid-rows"></div>
         </article>
+        <article class="card span2 vid" id="mon-card">
+          <h3>Monitor</h3>
+          <p class="fine">Ustawienia w menu monitora BenQ ZOWIE</p>
+          <div id="mon-rows"></div>
+        </article>
       </div>
     </div>
   </section>
@@ -365,19 +370,27 @@ a.kf:hover{background:var(--panel-hi);border-color:var(--line-2);transform:trans
       sample: false,
       pc: [['Procesor', 'AMD Ryzen 7 9800X3D'], ['Karta graficzna', 'ASUS TUF RTX 5080 OC Edition'], ['Pamięć RAM', '2×16 GB 6200 MHz (Patriot Viper)'], ['Monitor', 'BenQ ZOWIE 400 Hz'], ['Drugi monitor', 'BenQ 240 Hz']],
       gear: [['Myszka', 'Logitech PRO X2 SUPERSTRIKE / Scyrox V8'], ['Klawiatura', 'Wooting 80HE (magnetyczna, bez numpada)'], ['Słuchawki', 'HyperX Cloud II Wireless'], ['Podkładka', 'SteelSeries QcK+']],
+      // Link do udostępnionego profilu Wootinga (profiles.wooting.io). Pusty = bez linku.
+      wootingProfile: '',
     },
     settings: {
       sample: false,
       // Celownik w pikselach (przy 960 px wysokości ekranu) i kod do importu w grze.
-      crosshair: { code: 'CS2FiEE2R8adYwabVpOWsYLQUnGORd6o2A7PZbeiLZKGhF', style: 'Statyczny krzyż', length: 2, thickness: 2, gap: 2, dot: false, tStyle: false, recoil: false, outline: false, outlineThickness: 1, color: [0, 255, 255], alpha: 255 },
+      crosshair: { code: 'CSb7uHXB989YebCcoiuafDiUKZntFPoXCVySN5sMcwOAYF', style: 'Statyczny krzyż', length: 2, thickness: 2, gap: 1, dot: false, tStyle: false, recoil: false, outline: false, outlineThickness: 1, color: [50, 250, 250], alpha: 255 },
       mouse: { dpi: 800, sens: 1.28, zoom: 1, hz: 1000 },
-      viewmodel: { fov: 68, x: 2.5, y: 0, z: -1.5 },
+      viewmodel: { fov: 68, x: 2.5, y: -2, z: -1.5 },
       video: [
         ['Tryb wyświetlania', 'Pełny ekran'], ['Rozdzielczość', '1280×960'], ['Proporcje', '4:3'], ['Skalowanie', 'Rozciągnięte'],
-        ['Jasność', '110%'], ['Kontrast graczy', 'Wyłączony'], ['V-Sync', 'Wyłączony'], ['NVIDIA Reflex', 'Wyłączony'],
-        ['Maks. FPS w grze', '500'], ['MSAA', '8x'], ['Jakość cieni', 'Niska'], ['Cienie dynamiczne', 'Wszystkie'],
-        ['Modele i tekstury', 'Niskie'], ['Filtrowanie tekstur', 'Dwuliniowe'], ['Shadery', 'Wysokie'], ['Cząsteczki', 'Niskie'],
-        ['Okluzja otoczenia', 'Wyłączona'], ['HDR', 'Jakość'], ['FidelityFX (FSR)', 'Wyłączony'],
+        ['Jasność', '93%'], ['Kontrast graczy', 'Wyłączony'], ['V-Sync', 'Wyłączony'], ['NVIDIA Reflex', 'Wyłączony'],
+        ['NVIDIA G-Sync', 'Wyłączony'], ['Maks. FPS w grze', 'Bez limitu'], ['MSAA', '8x'], ['Jakość cieni', 'Wysoka'],
+        ['Cienie dynamiczne', 'Wszystkie'], ['Modele i tekstury', 'Niskie'], ['Filtrowanie tekstur', 'Dwuliniowe'], ['Shadery', 'Niskie'],
+        ['Cząsteczki', 'Niskie'], ['Okluzja otoczenia', 'Wyłączona'], ['HDR', 'Jakość'], ['FidelityFX (FSR)', 'Wyłączony'],
+      ],
+      // Ustawienia z menu monitora BenQ ZOWIE.
+      monitor: [
+        ['DyAc 2', 'Premium'], ['Black eQualizer', '15'], ['Color Vibrance', '20'], ['Low Blue Light', '0'],
+        ['Tryb obrazu', 'FPS 1'], ['Jasność', '83'], ['Kontrast', '65'], ['Ostrość', '10'],
+        ['Gamma', '3'], ['Temperatura barw', 'Użytkownika: R 88, G 90, B 100'], ['AMA', 'High'],
       ],
     },
   };
@@ -428,7 +441,9 @@ a.kf:hover{background:var(--panel-hi);border-color:var(--line-2);transform:trans
   /* Sprzęt */
   $('#chip-sprzet').hidden = !CONFIG.setup.sample;
   setHTML('#pc', textRows(CONFIG.setup.pc));
-  setHTML('#gear', textRows(CONFIG.setup.gear));
+  const woot = /^https:\/\//.test(CONFIG.setup.wootingProfile || '') ? CONFIG.setup.wootingProfile : '';
+  setHTML('#gear', rows(CONFIG.setup.gear.map(([k, v]) => [k, esc(v) + (woot && k === 'Klawiatura'
+    ? ' · <a href="' + esc(woot) + '" target="_blank" rel="noopener">mój profil ↗</a>' : '')])));
 
   /* Ustawienia CS2 */
   const S = CONFIG.settings, X = S.crosshair, M = S.mouse, V = S.viewmodel;
@@ -464,6 +479,8 @@ a.kf:hover{background:var(--panel-hi);border-color:var(--line-2);transform:trans
   fillCmd('vm-cmd', [['viewmodel_fov', V.fov], ['viewmodel_offset_x', V.x], ['viewmodel_offset_y', V.y], ['viewmodel_offset_z', V.z]]);
 
   setHTML('#vid-rows', textRows(S.video));
+  $('#mon-card').hidden = !(S.monitor && S.monitor.length);
+  setHTML('#mon-rows', textRows(S.monitor || []));
 
   /* Kontakt */
   $('#chip-kontakt').hidden = !CONFIG.contact.sample;
