@@ -311,6 +311,11 @@ a.kf:hover{background:var(--panel-hi);border-color:var(--line-2);transform:trans
           <p class="fine">Ustawienia w menu monitora BenQ ZOWIE</p>
           <div id="mon-rows"></div>
         </article>
+        <article class="card span2 vid" id="kb-card">
+          <h3>Klawiatura</h3>
+          <p class="fine">Wooting 80HE, ustawienia w Wootility</p>
+          <div id="kb-rows"></div>
+        </article>
       </div>
     </div>
   </section>
@@ -378,7 +383,7 @@ a.kf:hover{background:var(--panel-hi);border-color:var(--line-2);transform:trans
       // Celownik w pikselach (przy 960 px wysokości ekranu) i kod do importu w grze.
       // code: kod skopiowany z gry (Ustawienia → Celownik → udostępnij). Pusty = bez pola z kodem.
       crosshair: { code: 'CSOrscXLqUUwGpNt8p2NpxC2CoNqWXcRQwB8vhESkpATyF', style: 'Statyczny krzyż', length: 4, thickness: 1, gap: 2, dot: false, tStyle: false, recoil: false, outline: false, outlineThickness: 1, color: [0, 255, 57], alpha: 255 },
-      mouse: { dpi: 800, sens: 1.337, zoom: 1, hz: 1000 },
+      mouse: { dpi: 800, sens: 1.337, zoom: 1, hz: 4000 },
       viewmodel: { fov: 68, x: 2.5, y: 0, z: -1.5 },
       video: [
         ['Tryb wyświetlania', 'Pełny ekran'], ['Rozdzielczość', '1280×960'], ['Proporcje', '4:3'], ['Skalowanie', 'Rozciągnięte'],
@@ -392,6 +397,12 @@ a.kf:hover{background:var(--panel-hi);border-color:var(--line-2);transform:trans
         ['DyAc 2', 'Premium'], ['Black eQualizer', '15'], ['Color Vibrance', '18'], ['Low Blue Light', '0'],
         ['Tryb obrazu', 'FPS 1'], ['Jasność', '100'], ['Kontrast', '60'], ['Ostrość', '8'],
         ['Gamma', '1'], ['Temperatura barw', 'Normalna'], ['AMA', 'High'],
+      ],
+      // Ustawienia klawiatury Wooting z Wootility.
+      keyboard: [
+        ['Aktywacja WASD', '0,4 mm'], ['Aktywacja Shift, Ctrl, Spacja', '1,0 mm'],
+        ['Rapid Trigger', 'Włączony'], ['Czułość Rapid Trigger', '0,25 mm wciśnięcie, 0,5 mm puszczenie'],
+        ['Snappy Tappy', 'Wyłączony'],
       ],
     },
   };
@@ -483,6 +494,8 @@ a.kf:hover{background:var(--panel-hi);border-color:var(--line-2);transform:trans
   setHTML('#vid-rows', textRows(S.video));
   $('#mon-card').hidden = !(S.monitor && S.monitor.length);
   setHTML('#mon-rows', textRows(S.monitor || []));
+  $('#kb-card').hidden = !(S.keyboard && S.keyboard.length);
+  setHTML('#kb-rows', textRows(S.keyboard || []));
 
   /* Kontakt */
   $('#chip-kontakt').hidden = !CONFIG.contact.sample;
